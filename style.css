@@ -1,0 +1,573 @@
+/* ============================================
+   CUSTOMIZATION AND ADJUSTMENT — CSS
+   Change the values below to customize
+   the appearance of the game.
+   ============================================ */
+
+:root {
+  /* ============================================
+       A. PAGE BACKGROUND
+       ============================================ */
+
+  /* Change the page background color. */
+  --page-background: #080b1a;
+
+  /* Replace none with url("assets/page-bg.png")
+       to use a page background image. */
+  --page-background-image: none;
+
+  /* Control how the page background image fills the page. */
+  --page-background-size: cover;
+
+  /* Set the position of the page background image. */
+  --page-background-position: center center;
+
+  /* Set whether the page background image repeats. */
+  --page-background-repeat: no-repeat;
+
+  /* ============================================
+       B. GAME COLORS
+       ============================================ */
+
+  /* Main accent color for titles and highlights. */
+  --primary-color: #9b7cff;
+
+  /* Secondary accent color for instructions and details. */
+  --secondary-color: #42c9e8;
+
+  /* Main text color. */
+  --text-color: #f4f0ff;
+
+  /* Secondary text color. */
+  --secondary-text-color: #b8b5d1;
+
+  /* Background color behind the Canvas. */
+  --game-background-color: #10172d;
+
+  /* ============================================
+       C. FONT AND TEXT
+       ============================================ */
+
+  /* Main font used throughout the game. */
+  --font-family: Arial, Helvetica, sans-serif;
+
+  /* Main game title font size. */
+  --game-title-size: 48px;
+
+  /* Game description font size. */
+  --description-font-size: 16px;
+
+  /* Gameplay instructions font size. */
+  --instructions-font-size: 14px;
+
+  /* Score number font size. */
+  --score-font-size: 22px;
+
+  /* ============================================
+       D. GAME CONTAINER
+       ============================================ */
+
+  /* Maximum width of the main game container. */
+  --game-max-width: 1100px;
+
+  /* Main game container border color. */
+  --game-border-color: #41396c;
+
+  /* Main game container border thickness. */
+  --game-border-width: 2px;
+
+  /* Main game container corner radius. */
+  --game-border-radius: 18px;
+
+  /* ============================================
+       E. BUTTONS
+       ============================================ */
+
+  /* Start and Restart button background color. */
+  --button-background: #7654dc;
+
+  /* Start and Restart button text color. */
+  --button-text-color: #ffffff;
+
+  /* Button background color when hovered. */
+  --button-hover-background: #9878ff;
+
+  /* Button corner radius. */
+  --button-border-radius: 8px;
+
+  /* Space inside the button. */
+  --button-padding: 14px 30px;
+
+  /* ============================================
+       F. SCORE DISPLAY
+       ============================================ */
+
+  /* Score panel background color. */
+  --score-background: #171b35;
+
+  /* Score numbers color. */
+  --score-text-color: #ffffff;
+
+  /* Score panel border color. */
+  --score-border-color: #51447e;
+
+  /* ============================================
+       G. GAME OVER OVERLAY
+       ============================================ */
+
+  /* Dark transparent background covering the game. */
+  --overlay-background: rgba(5, 7, 20, 0.78);
+
+  /* Background color of the overlay content panel. */
+  --overlay-panel-background: #171b35;
+
+  /* Game Over heading color. */
+  --overlay-title-color: #b69aff;
+}
+
+/* ============================================
+   END OF CUSTOMIZATION AND ADJUSTMENT
+   CSS STYLING BELOW
+   ============================================ */
+
+/* ============================================
+   1. GENERAL PAGE STYLING
+   ============================================ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 30px 20px;
+
+  font-family: var(--font-family);
+  color: var(--text-color);
+
+  background-color: var(--page-background);
+  background-image: var(--page-background-image);
+  background-size: var(--page-background-size);
+  background-position: var(--page-background-position);
+  background-repeat: var(--page-background-repeat);
+}
+
+/* ============================================
+   2. MAIN GAME CONTAINER
+   ============================================ */
+
+.game-container {
+  width: 100%;
+  max-width: var(--game-max-width);
+
+  padding: 30px;
+
+  background-color: rgba(16, 23, 45, 0.94);
+
+  border: var(--game-border-width) solid var(--game-border-color);
+  border-radius: var(--game-border-radius);
+
+  box-shadow:
+    0 0 25px rgba(105, 76, 190, 0.18),
+    0 15px 45px rgba(0, 0, 0, 0.35);
+
+  text-align: center;
+}
+
+/* ============================================
+   3. GAME HEADER
+   ============================================ */
+
+.game-header {
+  margin-bottom: 25px;
+}
+
+.game-header h1 {
+  margin-bottom: 12px;
+
+  font-size: var(--game-title-size);
+  font-weight: 800;
+
+  letter-spacing: 3px;
+  text-transform: uppercase;
+
+  color: var(--primary-color);
+
+  text-shadow:
+    0 0 12px rgba(155, 124, 255, 0.55),
+    0 0 25px rgba(155, 124, 255, 0.2);
+}
+
+.game-header p {
+  max-width: 750px;
+
+  margin: 0 auto;
+
+  font-size: var(--description-font-size);
+  line-height: 1.7;
+
+  color: var(--secondary-text-color);
+}
+
+/* ============================================
+   4. SCORE DISPLAY
+   ============================================ */
+
+.game-information {
+  margin-bottom: 15px;
+}
+
+.score-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 20px;
+}
+
+.score-item {
+  min-width: 150px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 12px 20px;
+
+  background-color: var(--score-background);
+
+  border: 1px solid var(--score-border-color);
+  border-radius: 10px;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.score-label {
+  font-size: 11px;
+  font-weight: bold;
+
+  letter-spacing: 2px;
+
+  color: var(--secondary-text-color);
+}
+
+.score-item span:last-child {
+  font-size: var(--score-font-size);
+  font-weight: bold;
+
+  color: var(--score-text-color);
+}
+
+/* ============================================
+   5. GAME AREA AND CANVAS
+   ============================================ */
+
+.game-area {
+  position: relative;
+
+  width: 100%;
+
+  overflow: hidden;
+
+  background-color: var(--game-background-color);
+
+  border: 2px solid var(--game-border-color);
+  border-radius: 12px;
+
+  box-shadow:
+    0 0 20px rgba(66, 201, 232, 0.08),
+    inset 0 0 20px rgba(0, 0, 0, 0.35);
+}
+
+#gameCanvas {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  aspect-ratio: 960 / 450;
+
+  background-color: var(--game-background-color);
+
+  /* Prevent browser gestures from interfering with game taps. */
+  touch-action: none;
+}
+
+/* ============================================
+   6. GAME OVER / START OVERLAY
+   ============================================ */
+
+.game-overlay {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+  align-items: center;
+
+  gap: 18px;
+
+  padding: 20px;
+
+  background-color: var(--overlay-background);
+
+  text-align: center;
+
+  z-index: 10;
+}
+
+.game-overlay h2 {
+  font-size: 36px;
+  font-weight: bold;
+
+  color: var(--overlay-title-color);
+
+  text-transform: uppercase;
+  letter-spacing: 2px;
+
+  text-shadow: 0 0 15px rgba(155, 124, 255, 0.45);
+}
+
+.game-overlay p {
+  max-width: 500px;
+
+  font-size: 16px;
+  line-height: 1.6;
+
+  color: var(--text-color);
+
+  /* Keep long messages readable. */
+  overflow-wrap: break-word;
+}
+
+/* ============================================
+   7. START / RESTART BUTTON
+   ============================================ */
+
+#startButton {
+  padding: var(--button-padding);
+
+  font-family: var(--font-family);
+  font-size: 16px;
+  font-weight: bold;
+
+  color: var(--button-text-color);
+  background-color: var(--button-background);
+
+  border: none;
+  border-radius: var(--button-border-radius);
+
+  cursor: pointer;
+
+  letter-spacing: 1px;
+  text-transform: uppercase;
+
+  box-shadow: 0 5px 15px rgba(118, 84, 220, 0.35);
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#startButton:hover {
+  background-color: var(--button-hover-background);
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 7px 20px rgba(152, 120, 255, 0.4);
+}
+
+#startButton:active {
+  transform: translateY(0);
+}
+
+#startButton:focus-visible {
+  outline: 3px solid var(--secondary-color);
+  outline-offset: 4px;
+}
+
+/* ============================================
+   8. GAMEPLAY INSTRUCTIONS
+   ============================================ */
+
+.game-instructions {
+  margin-top: 20px;
+}
+
+.game-instructions p {
+  font-size: var(--instructions-font-size);
+  line-height: 1.7;
+
+  color: var(--secondary-text-color);
+}
+
+.game-instructions strong {
+  color: var(--secondary-color);
+
+  font-weight: bold;
+}
+
+/* ============================================
+   9. ASSET LOADING STATUS
+   ============================================ */
+
+.asset-status {
+  margin-top: 15px;
+
+  font-size: 12px;
+
+  color: var(--secondary-text-color);
+
+  opacity: 0.8;
+}
+
+/* ============================================
+   10. TABLET RESPONSIVENESS
+   ============================================ */
+
+@media screen and (max-width: 768px) {
+  body {
+    padding: 20px 12px;
+    align-items: flex-start;
+  }
+
+  .game-container {
+    padding: 22px 16px;
+  }
+
+  .game-header h1 {
+    font-size: 36px;
+    letter-spacing: 2px;
+  }
+
+  .game-header p {
+    font-size: 14px;
+  }
+
+  .score-container {
+    gap: 12px;
+  }
+
+  .score-item {
+    min-width: 120px;
+    padding: 10px 15px;
+  }
+
+  .game-overlay h2 {
+    font-size: 28px;
+  }
+
+  .game-overlay p {
+    font-size: 14px;
+  }
+}
+
+/* ============================================
+   11. MOBILE RESPONSIVENESS
+   ============================================ */
+
+@media screen and (max-width: 480px) {
+  body {
+    padding: 12px 8px;
+  }
+
+  .game-container {
+    padding: 18px 10px;
+    border-radius: 12px;
+  }
+
+  .game-header {
+    margin-bottom: 18px;
+  }
+
+  .game-header h1 {
+    font-size: 27px;
+    letter-spacing: 1px;
+  }
+
+  .game-header p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .score-container {
+    gap: 8px;
+  }
+
+  .score-item {
+    flex: 1;
+    min-width: 0;
+
+    padding: 9px 6px;
+  }
+
+  .score-label {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .score-item span:last-child {
+    font-size: 18px;
+  }
+
+  .game-area {
+    border-radius: 8px;
+  }
+
+  .game-overlay {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .game-overlay h2 {
+    font-size: 21px;
+    letter-spacing: 1px;
+  }
+
+  .game-overlay p {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  #startButton {
+    padding: 10px 18px;
+    font-size: 12px;
+  }
+
+  .game-instructions {
+    margin-top: 15px;
+  }
+
+  .game-instructions p {
+    font-size: 12px;
+  }
+
+  .asset-status {
+    font-size: 10px;
+  }
+}
+
+/* ============================================
+   END OF STYLESHEET
+   ============================================ */

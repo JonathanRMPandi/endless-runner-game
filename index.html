@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <!-- CUSTOMIZATION AND ADJUSTMENT: Change the browser tab title here. -->
+    <title>Samurai Runner - Endless Adventure</title>
+
+    <!-- Responsive viewport settings -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- CUSTOMIZATION AND ADJUSTMENT: Change the game description here. -->
+    <meta
+      name="description"
+      content="Run through a mysterious moonlit bamboo forest as a samurai. Jump over bamboo spikes and boulders, survive as long as you can, and chase your highest score!"
+    />
+
+    <!-- Open Graph metadata for social media sharing -->
+    <!-- CUSTOMIZATION AND ADJUSTMENT: Change the Open Graph title here. -->
+    <meta property="og:title" content="Samurai Runner - Endless Adventure" />
+
+    <!-- CUSTOMIZATION AND ADJUSTMENT: Change the Open Graph description here. -->
+    <meta
+      property="og:description"
+      content="Become a samurai and run through a moonlit forest. Dodge obstacles and see how far you can go!"
+    />
+
+    <!-- CUSTOMIZATION AND ADJUSTMENT: Replace this placeholder with your public game URL. -->
+    <meta property="og:url" content="https://your-domain.com/samurai-runner" />
+
+    <!-- CUSTOMIZATION AND ADJUSTMENT: Replace this placeholder with your public preview image URL. -->
+    <meta
+      property="og:image"
+      content="https://your-domain.com/images/samurai-runner-preview.png"
+    />
+
+    <meta property="og:type" content="website" />
+
+    <!-- Link to external CSS file -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <main class="game-container">
+      <!-- Game Header -->
+      <header class="game-header">
+        <!-- CUSTOMIZATION AND ADJUSTMENT: Change the main displayed game title here. -->
+        <h1 id="gameTitle">Samurai Runner</h1>
+
+        <!-- CUSTOMIZATION AND ADJUSTMENT: Change the game description here. -->
+        <p id="gameDescription">
+          Become a wandering samurai and journey through a mysterious bamboo
+          forest beneath the full moon. Jump over bamboo spikes and rolling
+          boulders to survive as long as possible!
+        </p>
+      </header>
+
+      <!-- Game Information -->
+      <section class="game-information">
+        <div class="score-container">
+          <div class="score-item">
+            <span class="score-label">SCORE</span>
+            <span id="scoreDisplay">0</span>
+          </div>
+
+          <div class="score-item">
+            <span class="score-label">HIGH SCORE</span>
+            <span id="highScoreDisplay">0</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Game Area -->
+      <section class="game-area">
+        <!-- Canvas: Logical game resolution is 960 x 450 pixels. -->
+        <canvas
+          id="gameCanvas"
+          width="960"
+          height="450"
+          aria-label="Samurai Runner game. Jump over obstacles to survive."
+        >
+          Your browser does not support HTML5 Canvas.
+        </canvas>
+
+        <!-- Game Overlay: Used for the starting screen and Game Over screen. -->
+        <div id="gameOverlay" class="game-overlay">
+          <!-- CUSTOMIZATION AND ADJUSTMENT: Change the Game Over heading here. -->
+          <h2 id="overlayTitle">Samurai Runner</h2>
+
+          <!-- CUSTOMIZATION AND ADJUSTMENT: Change the Game Over message here. -->
+          <p id="overlayMessage">
+            Prepare your blade and begin your journey through the forest!
+          </p>
+
+          <!-- Start and Restart Button -->
+          <button
+            id="startButton"
+            type="button"
+            data-start-text="Start Game"
+            data-restart-text="Restart Game"
+          >
+            <!-- CUSTOMIZATION AND ADJUSTMENT: Change the initial button text here. -->
+            Start Game
+          </button>
+        </div>
+      </section>
+
+      <!-- Gameplay Instructions -->
+      <section class="game-instructions">
+        <!-- CUSTOMIZATION AND ADJUSTMENT: Change the gameplay instructions here. -->
+        <p id="gameInstructions">
+          Press <strong>SPACE</strong> or <strong>ARROW UP</strong>, or
+          click/tap the game area to jump over bamboo spikes and boulders. Avoid
+          obstacles and survive as long as possible!
+        </p>
+      </section>
+
+      <!-- Asset Loading / Fallback Status -->
+      <p id="assetStatus" class="asset-status" aria-live="polite">
+        Game assets will be initialized when the game starts.
+      </p>
+    </main>
+
+    <!-- Link to external JavaScript file -->
+    <script src="script.js"></script>
+  </body>
+</html>
